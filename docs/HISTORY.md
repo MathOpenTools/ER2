@@ -26,7 +26,7 @@ section of ARCHITECTURE.md.
 - [X] CI with GitHub Actions ([.github/workflows/ci.yml](../.github/workflows/ci.yml)): ruff,
   pytest on Python 3.12–3.14, and a check that the PARI table is in sync. Quarto tests will be
   skipped when Quarto is not installed.
-- [X] First tests: integrity of the PARI → ER2 table ([tests/test_pari_functions.py](../tests/test_pari_functions.py))
+- [X] First tests: integrity of the PARI → ER2 table ([tests/dispatch/test_pari_functions.py](../tests/dispatch/test_pari_functions.py))
 - [X] README badges
 - [X] Decisions for M1 settled: D2b, D3, D4, D6 (after the spike), D9
 

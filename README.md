@@ -323,7 +323,7 @@ choices).
 
 ## Status and roadmap
 
-**Version 0.11.0, early development** (on PyPI since 2026-12-08). Milestones M1–M7 are done (M3 was the MVP). Algebra
+**Version 0.12.0, early development** (2026-12-22). Milestones M1–M7 are done (M3 was the MVP). Algebra
 (matrices, finite fields, `F_p`, resultants, Gröbner bases, `NumberField`), series (power,
 Dirichlet, Euler products) and the language specification are all in.
 [docs/LANGUAGE.md](https://github.com/MathOpenTools/ER2/blob/main/docs/LANGUAGE.md) now defines the language normatively, and
@@ -346,6 +346,7 @@ stability policy. What remains is 1.0 itself, which freezes the syntax and the p
 | 0.9 | Symbolic core on PARI: rational functions, `sin`/`cos`/`exp`… of linear arguments in canonical form, `solve` and linear systems (D25–D28); elliptic curves; arithmetic functions and the user's GP functions (D29, D30) | ✅ |
 | 0.10 | SymPy optional (`er2[sympy]`), ER2 types for what PARI returns (`Matrix`, `Real`, `PowerSeries`, exact `sqrt` and `I`), the faster engine per call, FLINT as an optional engine (`er2[flint]`), `oo` of its own; `series`, `limit`, `apart`, `simplify`, `solve` (linear systems too) and `integrate` of rational functions on PARI, with `log` and `atan` (D34–D40) | ✅ |
 | 0.11 | PARI 2.19 and its new functions on Python 3.13 and later (D42), `integrate` with irrational quadratic factors without SymPy (D41), faster FLINT dispatch | ✅ |
+| 0.12 | Python 3.13 or later, with PARI 2.19 only (D43); `isregularprime` (D44); `hermite_form` on FLINT and faster `collect`; REUSE 3.3 | ✅ |
 | 1.0 | Frozen syntax and public API (documentation site and stability policy done) | in progress |
 
 Beyond the table, every PARI function is available as `pari.<name>`, and PARI's sums and integrals

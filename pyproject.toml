@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Enrique Pérez Herrero
 [project]
 name = "er2"
-version = "0.11.0"
+version = "0.12.0"
 description = "ER2 — mathematical Python: symbolic syntax, exact arithmetic and PARI/GP number theory on top of Python."
 readme = "README.md"
 license = "MIT"

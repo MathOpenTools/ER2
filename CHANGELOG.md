@@ -2,7 +2,7 @@
 
 All notable changes to ER2 are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). [PLAN.md](PLAN.md) has the full detail of
-each milestone, and [docs/decisions/](docs/decisions/README.md) has the design decisions (D1–D42).
+each milestone, and [docs/decisions/](docs/decisions/README.md) has the design decisions (D1–D44).
 
 ## Versioning policy
 
@@ -26,6 +26,10 @@ What is stable already, and what is not:
   module, and the printed form of results (`repr`, LaTeX), which may improve between releases.
 
 ## [Unreleased]
+
+Nothing yet.
+
+## [0.12.0] — 2026-12-22
 
 ### Added
 
@@ -58,7 +62,6 @@ What is stable already, and what is not:
 - `pari.bitset`, `pari.bitclear` and `pari.bitflip` (D44): in GP they change
   `x` in place, which an ER2 integer cannot do, so they returned `None`. Use
   `x | (1 << n)`, `x & ~(1 << n)` and `x ^ (1 << n)`.
-
 - Python 3.12, and with it PARI 2.17 (D43): ER2 needs Python 3.13 or later
   and `cypari2>=2.2.9`, which bundles PARI 2.19. ER2 0.11 stays installable
   on Python 3.12. `pari.<name>` no longer checks for an older PARI.

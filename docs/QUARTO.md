@@ -66,7 +66,8 @@ before a release.
 | ER2-ENGINE | Tested with ER2 | Quarto |
 | --- | --- | --- |
 | 0.2.0 (2026-11-30) | 0.9.0 | 1.9 or newer |
-| unreleased | 0.9.2 (its CI); 0.10.0, ER2's `main`, with and without `er2[sympy]` (its CI) | 1.9 or newer |
+| 0.3.0 (2026-12-09) | 0.11.0; ER2's `main`, with and without `er2[sympy]` (its CI) | 1.9 or newer |
+| unreleased | 0.12.0; ER2's `main`, with and without `er2[sympy]` (its CI) | 1.9 or newer |
 
 The engine's README keeps the full table, Python included.
 

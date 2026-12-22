@@ -323,7 +323,7 @@ choices).
 
 ## Status and roadmap
 
-**Version 0.12.0, early development** (2026-12-22). Milestones M1–M7 are done (M3 was the MVP). Algebra
+**Version 0.12.0, early development** (on PyPI since 2026-12-22). Milestones M1–M7 are done (M3 was the MVP). Algebra
 (matrices, finite fields, `F_p`, resultants, Gröbner bases, `NumberField`), series (power,
 Dirichlet, Euler products) and the language specification are all in.
 [docs/LANGUAGE.md](https://github.com/MathOpenTools/ER2/blob/main/docs/LANGUAGE.md) now defines the language normatively, and

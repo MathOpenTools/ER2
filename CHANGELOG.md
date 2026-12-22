@@ -48,7 +48,7 @@ Nothing yet.
   `REUSE.toml` for the rest (the OEIS b-files of the tests under
   CC BY-SA 4.0) and the licence texts in `LICENSES/`; `make lint` and CI
   run `reuse lint`.
-- The GitHub organization is now MathOpenTools (was oeistools): links, install
+- The GitHub organization is now MathOpenTools: links, install
   commands and the documentation site (`mathopentools.github.io`) use the new
   name. Old GitHub links redirect; old documentation links do not.
 - `collect` of a rational function by one variable is 2-3x faster again: the

@@ -179,6 +179,11 @@ been installed by anyone would be a guess.
    maintainer approved the `pypi` deployment: on PyPI and a GitHub release the same day.
    After it: `make check-312` joined the release checklist, and PARI 2.19's slower start was
    profiled (product of primes up to `factorlimit`; docs/PERFORMANCE_ROADMAP.md, item 3).
+9. ✅ **0.12.0 prepared and on PyPI (2026-12-22).** Python 3.13 and PARI 2.19 only (D43),
+   `isregularprime` (D44), `hermite_form` on FLINT and faster `collect`, cut under **[0.12.0]**.
+   Checked as `docs/RELEASING.md` asks: `make check` (2698 pass, 3 skipped), `twine check`, the
+   wheel in clean 3.13 and 3.14 venvs and the sdist on 3.14. The maintainer tagged `v0.12.0` on
+   `649ed95` and approved the `pypi` deployment.
 
 **State at the end of 2026-09-21** (all of it committed, nothing in flight): 768 tests pass and
 3 skip, ruff is clean, `dist/` holds the built 0.7.0 sdist and wheel ready to upload, and

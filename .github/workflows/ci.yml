@@ -96,16 +96,19 @@ jobs:
           # One cache per job: otherwise they race to save the same key.
           cache-suffix: ${{ github.job }}
       - uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          tinytex: true
+      # Not the action's "tinytex: true": Quarto asks the GitHub API for the
+      # current TinyTeX, with GH_TOKEN or else GITHUB_TOKEN. On GitHub that
+      # avoids the rate limit (403); Forgejo sets its own token, which
+      # GitHub refuses (401), so there the call goes without one.
+      - name: Install TinyTeX
         env:
-          # Quarto asks the GitHub API which TinyTeX release is current.
-          # Unauthenticated, that call shares the runner's rate limit and
-          # comes back 403, which fails the job. Forgejo's own token is
-          # not valid there (401), so only GitHub sends one.
-          GH_TOKEN: >-
-            ${{ github.server_url == 'https://github.com'
-            && secrets.GITHUB_TOKEN || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$GITHUB_SERVER_URL" != https://github.com ]; then
+            unset GH_TOKEN GITHUB_TOKEN
+          fi
+          quarto install tool tinytex --no-prompt --log-level warning
+          echo "$HOME/bin" >> "$GITHUB_PATH"
       - run: uv sync --locked
       # Without Quarto the other jobs skip these tests; here they must run.
       - run: uv run pytest tests/notebooks tests/examples -rs

@@ -363,6 +363,12 @@ not add a directory others can write to `ER2_GP_PATH`. To run without them, set 
 (`ER2_NO_USER_GP=1 er2 program.er2`, or in the environment of a notebook server). A file PARI
 cannot read gives a warning naming it, and the others are still read.
 
+**Do not raise `factorlimit` in them.** With PARI 2.19.1, after `default(factorlimit, B)` above the
+value PARI started with (2^20), a factorization with a bound can return a composite number as a
+prime, with no warning: `factor(1100009*1100023, 2*10^6)` gives `1210035200207`. ER2 itself never
+changes that limit. The bug is PARI's and has been
+[reported](https://pari.math.u-bordeaux.fr/archives/pari-dev-2612/msg00003.html).
+
 ## Development
 
 ```bash

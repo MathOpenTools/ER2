@@ -30,6 +30,7 @@ What is stable already, and what is not:
 ### Added
 
 - `make version` prints the version.
+- README: a warning not to raise PARI's `factorlimit` in your `.gp` files.
 
 ## [0.12.0] — 2026-12-22
 

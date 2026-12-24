@@ -101,8 +101,11 @@ jobs:
         env:
           # Quarto asks the GitHub API which TinyTeX release is current.
           # Unauthenticated, that call shares the runner's rate limit and
-          # comes back 403, which fails the job.
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # comes back 403, which fails the job. Forgejo's own token is
+          # not valid there (401), so only GitHub sends one.
+          GH_TOKEN: >-
+            ${{ github.server_url == 'https://github.com'
+            && secrets.GITHUB_TOKEN || '' }}
       - run: uv sync --locked
       # Without Quarto the other jobs skip these tests; here they must run.
       - run: uv run pytest tests/notebooks tests/examples -rs
@@ -117,16 +120,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/checkout@v7
-        with:
-          repository: MathOpenTools/ER2-ENGINE
-          path: engine
+      # Not actions/checkout: on Forgejo it looks for the repository there.
+      - run: >-
+          git clone --depth 1
+          https://github.com/MathOpenTools/ER2-ENGINE engine
       - uses: astral-sh/setup-uv@v7
         with:
           cache-suffix: ${{ github.job }}
       - uses: quarto-dev/quarto-actions/setup@v2
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: >-
+            ${{ github.server_url == 'https://github.com'
+            && secrets.GITHUB_TOKEN || '' }}
       - run: uv sync --locked
       - run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       # An error in a cell makes quarto render exit with 1.

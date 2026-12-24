@@ -116,3 +116,7 @@ clean:  ## Remove caches and Quarto output
 	rm -rf site/_site site/*.quarto_ipynb
 	find . -name __pycache__ -type d -not -path './.venv/*' -prune \
 		-exec rm -rf {} +
+
+.PHONY: version
+version:  ## Print the version of the package
+	@sed -n '/^version *= */{s///;s/"//g;p;q}' pyproject.toml

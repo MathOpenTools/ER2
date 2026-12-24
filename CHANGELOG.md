@@ -27,7 +27,9 @@ What is stable already, and what is not:
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- `make version` prints the version.
 
 ## [0.12.0] — 2026-12-22
 

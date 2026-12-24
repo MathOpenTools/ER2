@@ -41,6 +41,11 @@ jobs:
         # and stay on Linux.
         os: [ubuntu-latest, macos-latest, macos-15-intel]
         python-version: ["3.13", "3.14"]
+        # Forgejo has no macOS runner: only GitHub runs those jobs.
+        exclude: >-
+          ${{ fromJSON(github.server_url == 'https://github.com' && '[]'
+          || '[{"os": "macos-latest"},
+          {"os": "macos-15-intel"}]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
